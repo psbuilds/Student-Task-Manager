@@ -6,7 +6,11 @@ require('dotenv').config();
 const tasksRouter= require('./routes/tasks');
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: '*',          // allow requests from any origin
+  methods: ['GET','POST','PUT','DELETE','OPTIONS'],
+  allowedHeaders: ['Content-Type']
+}));
 app.use(express.json());
 
 app.use('/api/tasks',tasksRouter);
